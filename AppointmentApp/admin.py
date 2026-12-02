@@ -1,6 +1,19 @@
 from django.contrib import admin
 from .models import Appointment
 
+
+@admin.action(description='Confirmer les RDV',
+              permissions=['change'])
+def mark_as_confirmed(modeladmin, request, queryset):
+    queryset.update(status='CONFIRMED')
+
+
+@admin.action(description='Annuler les RDV',
+              permissions=['change'])
+def mark_as_cancelled(modeladmin, request, queryset):
+    queryset.update(status='CANCELLED')
+
+
 @admin.register(Appointment)
 class AppointmentAdminPerso(admin.ModelAdmin):
     list_display = (
@@ -25,3 +38,4 @@ class AppointmentAdminPerso(admin.ModelAdmin):
         }),
     )
     readonly_fields = ('created_at', 'updated_at')
+    actions = [mark_as_confirmed, mark_as_cancelled]

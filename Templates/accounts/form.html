@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Ajouter une spécialité{% endblock %}
+{% block content %}
+<h1>Ajouter une spécialité</h1>
+<form method="post">
+  {% csrf_token %}
+  {{ form.name.errors }}
+  <label for="{{ form.name.id_for_label }}">Nom de la spécialité</label>
+  {{ form.name }}
+  <button type="submit">Save</button>
+</form>
+{% endblock %}

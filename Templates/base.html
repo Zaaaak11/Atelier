@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Cabinet médical{% endblock %}</title>
+</head>
+<body>
+    <nav>
+        <a href="{% url 'listSpecialties' %}">Spécialités</a> |
+        <a href="{% url 'createSpecialty' %}">Ajouter une spécialité</a>
+    </nav>
+    <hr>
+    {% block content %}{% endblock %}
+</body>
+</html>

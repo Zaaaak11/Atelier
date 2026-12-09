@@ -1,6 +1,6 @@
 from django.urls import path
-from .views import Home, DetailsSpecialty, ListSpecialtyView, AddSpecialtyView
-
+from .views import Home, DetailsSpecialty, ListSpecialtyView, AddSpecialtyView , UpdateSpecialityView,DeleteSpecialityView,ListPatient,MesRdvs
+from django.contrib.auth.views import (LoginView, LogoutView)
 urlpatterns = [
     path('home/', Home, name='home'),
     path('home/<str:name>/', Home, name='homeName'),
@@ -8,4 +8,15 @@ urlpatterns = [
     path('specialties/', ListSpecialtyView.as_view(), name='listSpecialties'),
     path('specialties/create/', AddSpecialtyView.as_view(), name='createSpecialty'),
     path('specialties/<int:id>/', DetailsSpecialty, name='detailsSpecialty'),
+
+    path('specialties/<int:pk>/update/', UpdateSpecialityView.as_view(), name='updateSpeciality'),
+
+    path('specialties/<int:pk>/delete/',DeleteSpecialityView.as_view(),name='deleteSpeciality'),
+
+
+    path('patients/', ListPatient.as_view(),name='listepatients'),
+    path('patients/<int:user_id>/rendezvous/',MesRdvs.as_view(),name='listeRendezVousByPatient'),
+    path('login/', LoginView.as_view(template_name='accounts/login_form.html'), name='login'),
+    path('logout/', LogoutView.as_view(),name='logout'),
+
 ]

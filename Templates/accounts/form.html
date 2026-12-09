@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
-{% block title %}Ajouter une spécialité{% endblock %}
+{% block title %}{% if object %}Modifier{% else %}Ajouter{% endif %} une spécialité{% endblock %}
 {% block content %}
-<h1>Ajouter une spécialité</h1>
+<h1>{% if object %}Modifier{% else %}Ajouter{% endif %} une spécialité</h1>
 <form method="post">
   {% csrf_token %}
   {{ form.name.errors }}

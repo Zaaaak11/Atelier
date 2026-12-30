@@ -6,11 +6,15 @@ from django.contrib.auth.views import (LoginView, LogoutView)
 
 
 from rest_framework.routers import DefaultRouter
-from .views_api import SpecialityViewSet
+from AppointmentApp.views_api import AppointmentViewSet
+from .views_api import DoctorViewSet, PatientViewSet, SpecialityViewSet
 
 
 router = DefaultRouter()
 router.register("specialities", SpecialityViewSet)
+router.register("doctors", DoctorViewSet)
+router.register("patients", PatientViewSet)
+router.register("appointments", AppointmentViewSet)
 urlpatterns = [
 
     path("api/", include(router.urls)),

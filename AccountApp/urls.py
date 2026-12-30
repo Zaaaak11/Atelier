@@ -1,7 +1,19 @@
-from django.urls import path
-from .views import Home, DetailsSpecialty, ListSpecialtyView, AddSpecialtyView , UpdateSpecialityView,DeleteSpecialityView,ListPatient,MesRdvs
+from django.urls import include, path
+
+from .views import Home, DetailsSpecialty, ListSpecialtyView, AddSpecialtyView, UpdateSpecialityView, \
+    DeleteSpecialityView, ListPatient, MesRdvs, PatientCreationView
 from django.contrib.auth.views import (LoginView, LogoutView)
+
+
+from rest_framework.routers import DefaultRouter
+from .views_api import SpecialityViewSet
+
+
+router = DefaultRouter()
+router.register("specialities", SpecialityViewSet)
 urlpatterns = [
+
+    path("api/", include(router.urls)),
     path('home/', Home, name='home'),
     path('home/<str:name>/', Home, name='homeName'),
     # FBV : path('specialties/', ListSpecialties, name='listSpecialties'),
@@ -14,9 +26,13 @@ urlpatterns = [
     path('specialties/<int:pk>/delete/',DeleteSpecialityView.as_view(),name='deleteSpeciality'),
 
 
+
     path('patients/', ListPatient.as_view(),name='listepatients'),
     path('patients/<int:user_id>/rendezvous/',MesRdvs.as_view(),name='listeRendezVousByPatient'),
     path('login/', LoginView.as_view(template_name='accounts/login_form.html'), name='login'),
     path('logout/', LogoutView.as_view(),name='logout'),
+    path("patients/register/",
+    PatientCreationView.as_view(),
+    name="createpatient"),
 
 ]

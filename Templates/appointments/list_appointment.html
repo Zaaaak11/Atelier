@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Liste des rendez-vous{% endblock %}
+{% block content %}
+<h1>Liste des rendez-vous</h1>
+<a href="{% url 'createAppointment' %}">Ajouter un rendez-vous</a>
+<ul>
+  {% for a in appointments %}
+    <li>
+      <a href="{% url 'detailsAppointment' a.pk %}">{{ a.reason }}</a>
+      - {{ a.appointment_date|date:"d/m/Y H:i" }}
+      - {{ a.get_status_display }}
+      - Médecin : {{ a.doctor }}
+      - Patient : {{ a.patient }}
+      <a href="{% url 'updateAppointment' a.pk %}">Modifier</a>
+      <a href="{% url 'deleteAppointment' a.pk %}">Supprimer</a>
+    </li>
+  {% empty %}
+    <li>Aucun rendez-vous</li>
+  {% endfor %}
+</ul>
+{% endblock %}

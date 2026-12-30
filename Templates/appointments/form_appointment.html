@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}{% if appointment %}Modifier{% else %}Ajouter{% endif %} un rendez-vous{% endblock %}
+{% block content %}
+<h1>{% if appointment %}Modifier{% else %}Ajouter{% endif %} un rendez-vous</h1>
+<form method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Save</button>
+  <a href="{% url 'listAppointments' %}">Annuler</a>
+</form>
+{% endblock %}

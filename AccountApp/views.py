@@ -9,6 +9,9 @@ from .models import Patient
 from django.shortcuts import get_object_or_404
 from AppointmentApp.models import Appointment
 from django.contrib.auth.mixins import LoginRequiredMixin
+from .forms import SpecialityForm
+from django.views.generic import CreateView
+from .forms import InscriptionPatientForm
 # --- FBV (Function-Based Views) ---
 
 # Étapes 4 et 6 : première View, avec paramètre optionnel dans l'URL
@@ -50,8 +53,8 @@ class ListSpecialtyView(ListView):
 # Étape 11 : CreateView
 class AddSpecialtyView(CreateView):
     model = Specialty
+    form_class = SpecialityForm
     template_name = 'accounts/form.html'
-    fields = ['name']
     success_url = reverse_lazy('listSpecialties')
 
 
@@ -59,9 +62,9 @@ class AddSpecialtyView(CreateView):
 
 class UpdateSpecialityView(UpdateView):
     model = Specialty
-    fields = ['name']
-    template_name = 'accounts/form.html'
-    success_url = reverse_lazy('listSpecialties')
+    form_class = SpecialityForm
+    template_name = "accounts/form.html"
+    success_url = reverse_lazy("listSpecialties")
 
 class DeleteSpecialityView(DeleteView):
     model = Specialty
@@ -91,3 +94,11 @@ class ListPatient(LoginRequiredMixin, ListView):
     model = Patient
     template_name = 'accounts/liste_patient.html'
     context_object_name = 'patients'
+
+
+
+class PatientCreationView(CreateView):
+    model = Patient
+    form_class = InscriptionPatientForm
+    template_name = "accounts/patient_form.html"
+    success_url = reverse_lazy("login")

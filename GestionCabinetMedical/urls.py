@@ -22,6 +22,7 @@ from django.conf.urls.static import static
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('AccountApp.urls')),
+    path('', include('AppointmentApp.urls')),
 ]
 
 if settings.DEBUG:
